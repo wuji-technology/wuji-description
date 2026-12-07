@@ -23,7 +23,7 @@
     <visual>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://wuji_hand2_1_description/meshes/right/r_wrist.STL" />
+        <mesh filename="package://wuji_hand2_1_description/meshes/right/cover/r_wrist.STL" />
       </geometry>
       <material name="matte_black">
         <color rgba="0 0 0 1" />
@@ -32,7 +32,7 @@
     <collision>
       <origin xyz="0 0 0" rpy="0 0 0" />
       <geometry>
-        <mesh filename="package://wuji_hand2_1_description/meshes/right/r_wrist.STL" />
+        <mesh filename="package://wuji_hand2_1_description/meshes/right/cover/r_wrist.STL" />
       </geometry>
     </collision>
   </link>

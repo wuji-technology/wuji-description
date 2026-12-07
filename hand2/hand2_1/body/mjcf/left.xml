@@ -1,6 +1,6 @@
 <mujoco model="wujihand2_1-left">
   <compiler angle="radian" meshdir="../meshes/left/" />
-  <option jacobian="sparse" integrator="RK4" timestep="0.002" solver="Newton" iterations="50" tolerance="1e-10" />
+  <option impratio="10" integrator="implicitfast" cone="elliptic" />
   <default>
     <joint armature="0.0002" damping="0.0" />
   </default>

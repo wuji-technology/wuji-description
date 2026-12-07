@@ -10,7 +10,7 @@ Wuji 灵巧手的 URDF、MuJoCo XML（MJCF）和 USD 模型，以及机械集成
 
 ## Wuji Hand 2.2
 
-Hand 2.2 的每个指尖均配有触觉传感垫。左手和右手均提供 Bare、Cover 和 Glove 3 种外观。
+Hand 2.2 的每个指尖均预留传感器安装位置。左手和右手均提供 Bare、Cover 和 Glove 3 种外观。
 
 
 <details open>
@@ -67,7 +67,7 @@ Hand 2.2 的每个指尖均配有触觉传感垫。左手和右手均提供 Bare
 
 ## Wuji Hand 2.1
 
-Hand 2.1 采用相同的 20 关节布局，不含指尖触觉垫。左手和右手均提供 Bare、Cover 和 Glove 3 种外观。
+Hand 2.1 采用相同的 20 关节布局，未预留指尖传感器安装位置。左手和右手均提供 Bare、Cover 和 Glove 3 种外观。
 
 
 <details open>
@@ -200,6 +200,49 @@ Glove 使用与 Cover 相同的 USD 根 prim 名称。
 
 Glove 是灵巧手的一种外观，[Wuji Glove](#wuji-glove) 则是独立的动作捕捉设备。Cover 和 Glove 使用相同的质量、惯量、关节和碰撞几何。两者均采用刚性外壳连杆，不包含可变形手套仿真，也未额外计入实体手套的质量。
 
+### 碰撞过滤
+
+Hand 2.1 和 Hand 2.2 的 Cover/Glove 模型沿用 Bare 的硬件碰撞规则，传感器框架属于硬件。同一只手内部过滤硬件与外壳、外壳与外壳之间的接触。MJCF 使用 `contype` / `conaffinity` 掩码，Hand 2.1 保留 10 对显式硬件排除，Hand 2.2 保留 15 对。USD 使用 2 个原生碰撞组，并保留显式硬件例外。
+
+对于 MJCF，普通外部碰撞体须使用 `contype="1" conaffinity="1"`。自定义外物掩码需在场景中统一适配。特别是 `contype="0" conaffinity="1"` 的外物**不会**与这些 Cover/Glove 模型碰撞，这与使用 1/1 掩码及逐对排除的模型行为不同。
+
+默认掩码支持单手或一左一右。两只同侧手在重新分配位掩码前共用 cover 位，涉及外壳的跨手接触会被过滤。合并场景后、创建 `MjData` 前，将场景中**全部** Cover/Glove 手的根刚体名称传给随包提供的 `body/mjcf/collision_instances.py`：
+
+```python
+from pathlib import Path
+import runpy
+import mujoco
+
+body = Path("hand2/hand2_2/body")
+assign_instances = runpy.run_path(str(body / "mjcf/collision_instances.py"))[
+    "assign_mjcf_collision_instances"
+]
+model = mujoco.MjModel.from_xml_path("scene.xml")
+assign_instances(model, ["robot1/r_mount", "robot2/r_mount"])
+data = mujoco.MjData(model)
+```
+
+`scene.xml` 表示已合并的场景，根刚体名称须替换为场景中包含命名空间的实际名称。辅助函数支持最多 29 只手，并在修改模型前校验外物掩码。两个 ROS2 包和两个 Hand 2 wheel 均在 `mjcf/` 下提供该文件。使用 Hand 2.2 pip 包时，`body` 取 `wuji_hand2_2_description.root()`。当前仅 Hand 2.2 启用 PyPI 发布。加载辅助函数无需 pipeline 或额外 Python 依赖。
+
+在 Isaac 多环境场景中，`GridCloner.filter_collisions(...)` 的环境组与手内组不能直接叠加。同一个碰撞体属于多个组时，PhysX 会产生错误的过滤结果。在该调用之后、物理初始化或 `reset` 之前，加载随包的 `body/usd/isaac_collision_groups.py` 并传入相同的场景路径：
+
+```python
+configure_groups = runpy.run_path(str(body / "usd/isaac_collision_groups.py"))[
+    "configure_isaac_env_collision_groups"
+]
+configure_groups(
+    stage,
+    physics_scene_path="/physicsScene",
+    collision_root_path="/collisionGroups",
+    env_paths=["/envs/env_0", "/envs/env_1"],
+    global_paths=["/World/ground"],
+)
+```
+
+路径须与 `filter_collisions` 的参数一致。函数将每个碰撞体归入 1 个组，保留本环境内其他手、普通物体和公共物体的接触，隔离不同环境，并保留硬件逐对排除。该文件依赖 Isaac 提供的 `pxr`，无需内部 pipeline。未知碰撞组或自定义过滤规则会在修改场景前报错，需单独适配。
+
+已验证范围为 Isaac Sim 5.0、CPU PhysX、MBP 和 `replicate_physics=False`。手模型使用普通 USD 引用，允许网格实例化，不支持整手根 prim 的 `instanceable` 模式。GPU 物理复制路径尚未验证。仓库中的 `tests/isaac_collision_groups_smoke.py` 提供 2 个环境、每环境 2 只手及环境内和公共物体的 70 对接触检查。
+
 ### ROS2
 
 将 `<distro>` 替换为已安装的 ROS2 发行版。将完整仓库克隆到 ROS2 工作空间，再构建所需软件包：
@@ -272,12 +315,18 @@ ros2 launch wuji_description display.launch.py hand:=right
 
 ## Wuji Glove
 
-[URDF 模型](glove/body/urdf/) · [发射器外壳](glove/body/step/) · [安装附件](glove/attachment/)
+| 版本 | URDF 模型 | 发射器外壳 | 安装附件 |
+|------|-----------|------------|----------|
+| Glove 1.0 | [模型](glove/glove1_0/body/urdf/) | [STEP 与图纸](glove/glove1_0/body/step/) | [附件](glove/glove1_0/attachment/) |
+| Glove 1.3 | [模型](glove/glove1_3/body/urdf/) | [STEP 与图纸](glove/glove1_3/body/step/) | [附件](glove/glove1_3/attachment/) |
 
 Wuji Glove 是手部动作捕捉模型，每只手包含 21 个旋转关节、腕部发射器底座和各指尖的接收线圈。附件包括手套安装接口，以及 PICO 追踪器或 PICO 4 Ultra 控制器的转接件。
 
+`glove1_3` 使用 Glove 1.3 发射器网格 `body/mesh/base_link_TX.STL`，并包含顶盖 STEP 文件 `body/step/EMFTXC_topcover_1_3.step` 和图纸 `body/step/EMFTXC_topcover_1_3.pdf`。两个目录中的 URDF 骨架、安装变换、接收器网格和附件内容一致。顶盖文件与 TX 网格的几何匹配及 URDF 坐标系对齐尚未验证。
+
 ```bash
-urdf-viz glove/body/urdf/right.urdf
+urdf-viz glove/glove1_0/body/urdf/right.urdf
+urdf-viz glove/glove1_3/body/urdf/right.urdf
 ```
 
 ## 模型说明
@@ -285,7 +334,7 @@ urdf-viz glove/body/urdf/right.urdf
 <details>
 <summary>Hand 2 坐标系、质量与网格</summary>
 
-两个版本均包含 20 个驱动旋转关节、安装根连杆（`l_mount` 或 `r_mount`）、腕部 IMU 坐标系和 5 个指尖查询坐标系。Hand 2.2 额外包含 5 个固定触觉传感垫连杆，其质量分配为暂定值，待实测确认。
+两个版本均包含 20 个驱动旋转关节、安装根连杆（`l_mount` 或 `r_mount`）、腕部 IMU 坐标系和 5 个指尖查询坐标系。Hand 2.2 模型额外包含 5 个对应指尖传感器安装预留位置的固定连杆，其质量分配为暂定值，待实测确认。
 
 以下坐标系和关节名称适用于 Bare、Cover 和 Glove。`l_` 和 `r_` 前缀分别表示左手和右手。
 
@@ -328,8 +377,10 @@ urdf-viz glove/body/urdf/right.urdf
 │   ├── body-with-soft/    # 拇指软垫版本
 │   └── attachment/       # 转接件和安装底座
 ├── glove/
-│   ├── body/             # 动作捕捉 URDF 和发射器外壳
-│   └── attachment/       # 手套和 PICO 安装接口
+│   ├── glove1_0/
+│   │   ├── body/         # 动作捕捉 URDF 和发射器外壳
+│   │   └── attachment/   # 手套和 PICO 安装接口
+│   └── glove1_3/         # 相同目录结构，使用 Glove 1.3 TX 网格
 └── assets/readme/        # 模型预览
 ```
 
