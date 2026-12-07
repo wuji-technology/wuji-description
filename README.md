@@ -10,7 +10,7 @@ URDF, MuJoCo XML (MJCF), and USD models for Wuji hands, plus STEP files and draw
 
 ## Wuji Hand 2.2
 
-Hand 2.2 adds a tactile-sensor pad to each fingertip. Both hands come in Bare, Cover, and Glove variants.
+Hand 2.2 reserves space at each fingertip for sensor installation. Both hands come in Bare, Cover, and Glove variants.
 
 
 <details open>
@@ -67,7 +67,7 @@ Each preview rotates 180°, moves all 20 joints in both directions, then rotates
 
 ## Wuji Hand 2.1
 
-Hand 2.1 provides the same 20-joint layout without fingertip tactile pads. Both hands come in Bare, Cover, and Glove variants.
+Hand 2.1 provides the same 20-joint layout without reserved space for fingertip sensor installation. Both hands come in Bare, Cover, and Glove variants.
 
 
 <details open>
@@ -200,6 +200,49 @@ Glove uses the same USD root prim name as Cover.
 
 Glove is an appearance of the robot hand. [Wuji Glove](#wuji-glove) is a separate motion-tracking device. Cover and Glove share mass, inertia, joints, and collision geometry. They use rigid cover links, with no deformable glove simulation or added physical glove mass.
 
+### Collision Filtering
+
+Hand 2.1 and Hand 2.2 Cover/Glove models keep the Bare hardware collision rules, including the sensor frames. Within one hand, hardware–cover and cover–cover contacts are filtered. MJCF uses `contype` / `conaffinity` masks, with 10 explicit hardware exclusions for Hand 2.1 and 15 for Hand 2.2. USD uses two native collision groups and retains explicit hardware exceptions.
+
+For MJCF, ordinary external collision geoms must use `contype="1" conaffinity="1"`. Custom external masks need scene-level integration. In particular, an external geom with `contype="0" conaffinity="1"` does **not** collide with these Cover/Glove models. This differs from models that use 1/1 masks and only pair exclusions.
+
+The default masks support one hand or one left/right pair. Two same-side copies share a cover bit until it is reassigned, so cross-hand contacts involving covers are filtered. After composing the scene and before creating `MjData`, pass **all** Cover/Glove hand roots to the helper shipped in `body/mjcf/collision_instances.py`:
+
+```python
+from pathlib import Path
+import runpy
+import mujoco
+
+body = Path("hand2/hand2_2/body")
+assign_instances = runpy.run_path(str(body / "mjcf/collision_instances.py"))[
+    "assign_mjcf_collision_instances"
+]
+model = mujoco.MjModel.from_xml_path("scene.xml")
+assign_instances(model, ["robot1/r_mount", "robot2/r_mount"])
+data = mujoco.MjData(model)
+```
+
+`scene.xml` is the composed scene. Replace the root names with its actual names, including namespaces. The helper supports up to 29 hands and checks external masks before changing the model. It ships with both ROS2 packages and both Hand 2 wheels under `mjcf/`. For the Hand 2.2 pip package, use `wuji_hand2_2_description.root()` as `body`. Only Hand 2.2 currently has PyPI publication enabled. The helper loads without the pipeline or extra Python dependencies.
+
+In Isaac multi-environment scenes, don't directly combine the environment groups from `GridCloner.filter_collisions(...)` with the hand groups. PhysX produces incorrect filtering when a collider belongs to multiple groups. After that call and before physics initialization or `reset`, load the helper shipped in `body/usd/isaac_collision_groups.py` with the same scene paths:
+
+```python
+configure_groups = runpy.run_path(str(body / "usd/isaac_collision_groups.py"))[
+    "configure_isaac_env_collision_groups"
+]
+configure_groups(
+    stage,
+    physics_scene_path="/physicsScene",
+    collision_root_path="/collisionGroups",
+    env_paths=["/envs/env_0", "/envs/env_1"],
+    global_paths=["/World/ground"],
+)
+```
+
+Use the paths passed to `filter_collisions`. The helper assigns each collider to one group, preserves contacts with other hands, local objects, and global objects in the same environment, isolates environments, and retains hardware pair filters. It requires the `pxr` bindings provided by Isaac, without the internal pipeline. Unknown groups or custom filtering policies raise an error before the scene changes and need separate integration.
+
+Validation covers Isaac Sim 5.0, CPU PhysX, MBP, and `replicate_physics=False`. Use ordinary USD references for hands. Mesh instancing is supported, but whole-hand `instanceable` roots aren't supported. GPU physics replication hasn't been validated. The repository script `tests/isaac_collision_groups_smoke.py` checks 70 contact pairs across two environments, two hands per environment, local objects, and a global object.
+
 ### ROS2
 
 Replace `<distro>` with your installed ROS2 distribution. Clone the full repository into the ROS2 workspace, then build the required packages:
@@ -272,12 +315,18 @@ The default display launch file doesn't load these attachments. Add model attach
 
 ## Wuji Glove
 
-[URDF Models](glove/body/urdf/) · [Transmitter Cover](glove/body/step/) · [Mounting Attachments](glove/attachment/)
+| Revision | URDF Models | Transmitter Cover | Mounting Attachments |
+|----------|-------------|-------------------|----------------------|
+| Glove 1.0 | [Models](glove/glove1_0/body/urdf/) | [STEP and Drawing](glove/glove1_0/body/step/) | [Attachments](glove/glove1_0/attachment/) |
+| Glove 1.3 | [Models](glove/glove1_3/body/urdf/) | [STEP and Drawing](glove/glove1_3/body/step/) | [Attachments](glove/glove1_3/attachment/) |
 
 Wuji Glove is a hand motion-tracking model with 21 revolute joints per hand, a wrist transmitter base, and a receiver coil on each fingertip. Attachments include the glove mounting interface and adapters for a PICO tracker or PICO 4 Ultra controller.
 
+`glove1_3` uses the Glove 1.3 transmitter mesh at `body/mesh/base_link_TX.STL` and includes the top-cover STEP file `body/step/EMFTXC_topcover_1_3.step` and drawing `body/step/EMFTXC_topcover_1_3.pdf`. The URDF skeletons, installation transforms, receiver mesh, and attachments have identical contents across the two directories. The top-cover files have not been verified against the TX mesh geometry or the URDF frame.
+
 ```bash
-urdf-viz glove/body/urdf/right.urdf
+urdf-viz glove/glove1_0/body/urdf/right.urdf
+urdf-viz glove/glove1_3/body/urdf/right.urdf
 ```
 
 ## Model Details
@@ -285,7 +334,7 @@ urdf-viz glove/body/urdf/right.urdf
 <details>
 <summary>Hand 2 Frames, Mass, and Meshes</summary>
 
-Both revisions have 20 actuated revolute joints, a mount root (`l_mount` or `r_mount`), a wrist IMU frame, and five fingertip query frames. Hand 2.2 adds five fixed tactile-sensor pad links. Their mass allocations are provisional pending measurement.
+Both revisions have 20 actuated revolute joints, a mount root (`l_mount` or `r_mount`), a wrist IMU frame, and five fingertip query frames. The Hand 2.2 model adds five fixed links corresponding to the reserved fingertip sensor mounting locations. Their mass allocations are provisional pending measurement.
 
 The frame and joint names below apply to Bare, Cover, and Glove. The prefixes `l_` and `r_` indicate the left and right hands.
 
@@ -328,8 +377,10 @@ The fingertip query frames and wrist IMU frame have no mesh geometry. In USD, ea
 │   ├── body-with-soft/    # Thumb soft-pad variant
 │   └── attachment/       # Adapters and mounting bases
 ├── glove/
-│   ├── body/             # Motion-tracking URDF and transmitter cover
-│   └── attachment/       # Glove and PICO mounting interfaces
+│   ├── glove1_0/
+│   │   ├── body/         # Motion-tracking URDF and transmitter cover
+│   │   └── attachment/   # Glove and PICO mounting interfaces
+│   └── glove1_3/         # Same layout, with the Glove 1.3 TX mesh
 └── assets/readme/        # Model previews
 ```
 
