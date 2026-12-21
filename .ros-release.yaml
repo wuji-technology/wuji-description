@@ -17,3 +17,6 @@ packages:
   - name: wuji_hand2_2_description
     path: hand2/hand2_2/body
     publish: true
+  - name: wuji_hand2_3_description
+    path: hand2/hand2_3/body
+    publish: true

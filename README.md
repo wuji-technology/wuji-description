@@ -4,11 +4,70 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) [![Release](https://img.shields.io/github/v/release/wuji-technology/wuji-description)](https://github.com/wuji-technology/wuji-description/releases)
 
-URDF, MuJoCo XML (MJCF), and USD models for Wuji hands, plus STEP files and drawings for mechanical integration.
+URDF, MuJoCo XML (MJCF), and USD models for WUJI hands, plus STEP files and drawings for mechanical integration.
 
-[Hand 2.2](#wuji-hand-22) · [Hand 2.1](#wuji-hand-21) · [Quick Start](#quick-start) · [CAD and Mounting](#cad-and-mounting) · [Wuji Hand](#wuji-hand) · [Wuji Glove](#wuji-glove)
+[Hand 2.3](#wuji-hand-23) · [Hand 2.2](#wuji-hand-22) · [Hand 2.1](#wuji-hand-21) · [Quick Start](#quick-start) · [CAD and Mounting](#cad-and-mounting) · [WUJI Hand](#wuji-hand) · [WUJI Glove](#wuji-glove)
 
-## Wuji Hand 2.2
+## WUJI Hand 2.3
+
+Hand 2.3 updates the palm mount and provides left and right models in Bare, Cover, and Glove variants.
+
+Hand 2.3 is part of this release. Get its model and CAD files from this repository. The animations below show the right-hand models.
+
+
+<details open>
+<summary><strong>USD · Isaac Sim</strong></summary>
+
+<table>
+<tr>
+<th width="33%">Bare</th>
+<th width="33%">Cover</th>
+<th width="33%">Glove</th>
+</tr>
+<tr>
+
+<td><img src="assets/readme/hand2-3-usd-bare.gif" width="280" alt="Hand 2.3 right bare, 180-degree turn, joint motion in both directions, then another 180-degree turn, rendered from USD"></td>
+
+<td><img src="assets/readme/hand2-3-usd-cover.gif" width="280" alt="Hand 2.3 right cover, 180-degree turn, joint motion in both directions, then another 180-degree turn, rendered from USD"></td>
+
+<td><img src="assets/readme/hand2-3-usd-glove.gif" width="280" alt="Hand 2.3 right glove, 180-degree turn, joint motion in both directions, then another 180-degree turn, rendered from USD"></td>
+
+</tr>
+</table>
+
+</details>
+
+
+<details open>
+<summary><strong>XML · MuJoCo</strong></summary>
+
+<table>
+<tr>
+<th width="33%">Bare</th>
+<th width="33%">Cover</th>
+<th width="33%">Glove</th>
+</tr>
+<tr>
+
+<td><img src="assets/readme/hand2-3-xml-bare.gif" width="280" alt="Hand 2.3 right bare, 180-degree turn, joint motion in both directions, then another 180-degree turn, rendered from XML"></td>
+
+<td><img src="assets/readme/hand2-3-xml-cover.gif" width="280" alt="Hand 2.3 right cover, 180-degree turn, joint motion in both directions, then another 180-degree turn, rendered from XML"></td>
+
+<td><img src="assets/readme/hand2-3-xml-glove.gif" width="280" alt="Hand 2.3 right glove, 180-degree turn, joint motion in both directions, then another 180-degree turn, rendered from XML"></td>
+
+</tr>
+</table>
+
+</details>
+
+
+Each animation rotates 180°, moves all 20 joints in both directions, then rotates another 180°. Rotation stays at 10°/s. Hand 2.3 uses the same sequence and timing as Hand 2.1 and Hand 2.2 in USD and XML.
+
+
+[Model Files](hand2/hand2_3/body/) · [CAD and Drawings](hand2/hand2_3/attachment/)
+
+
+## WUJI Hand 2.2
 
 Hand 2.2 reserves space at each fingertip for sensor installation. Both hands come in Bare, Cover, and Glove variants.
 
@@ -65,7 +124,7 @@ Each preview rotates 180°, moves all 20 joints in both directions, then rotates
 [Model Files](hand2/hand2_2/body/) · [CAD and Drawings](hand2/hand2_2/attachment/)
 
 
-## Wuji Hand 2.1
+## WUJI Hand 2.1
 
 Hand 2.1 provides the same 20-joint layout without reserved space for fingertip sensor installation. Both hands come in Bare, Cover, and Glove variants.
 
@@ -144,7 +203,7 @@ Use `root() / "urdf"` or `root() / "usd"` for the other formats. The package ver
 
 ### Clone All Models and CAD Files
 
-Use the repository for Hand 2.1, Wuji Hand, Wuji Glove, ROS2 packages, and mechanical files:
+Use the repository for Hand 2.3, Hand 2.1, WUJI Hand, WUJI Glove, ROS2 packages, and mechanical files:
 
 ```bash
 git clone https://github.com/wuji-technology/wuji-description.git
@@ -176,7 +235,7 @@ urdf-viz hand2/hand2_2/body/urdf/right_with_glove.urdf
 
 For Isaac Sim, open the linked `.usd` file from the local checkout. Keep its directory intact, including `configuration/` and `textures/`. Keep the shared `meshes/` directory when copying URDF or MJCF files.
 
-For Hand 2.1, replace `hand2_2` with `hand2_1`, including in the USD filename. For the left hand, replace `right` with `left`.
+For Hand 2.1 or Hand 2.3, replace `hand2_2` with `hand2_1` or `hand2_3`, including in the USD filename. For the left hand, replace `right` with `left`.
 
 ### Choose an Appearance
 
@@ -198,7 +257,7 @@ Model names below use Hand 2.2, right hand. For Hand 2.1 or the left hand, repla
 
 Glove uses the same USD root prim name as Cover.
 
-Glove is an appearance of the robot hand. [Wuji Glove](#wuji-glove) is a separate motion-tracking device. Cover and Glove share mass, inertia, joints, and collision geometry. They use rigid cover links, with no deformable glove simulation or added physical glove mass.
+Glove is an appearance of the robot hand. [WUJI Glove](#wuji-glove) is a separate motion-tracking device. Cover and Glove share mass, inertia, joints, and collision geometry. They use rigid cover links, with no deformable glove simulation or added physical glove mass.
 
 ### Collision Filtering
 
@@ -254,7 +313,7 @@ cd ~/ros2_ws/src
 git clone https://github.com/wuji-technology/wuji-description.git
 cd ..
 rosdep install --from-paths src --ignore-src -r -y
-colcon build --packages-select wuji_hand2_2_description wuji_hand2_1_description
+colcon build --packages-select wuji_hand2_3_description wuji_hand2_2_description wuji_hand2_1_description
 source install/setup.bash
 ```
 
@@ -270,20 +329,21 @@ check_urdf "$(ros2 pkg prefix wuji_hand2_2_description)/share/wuji_hand2_2_descr
 
 | Product | Full-Hand STEP | Mounting Interfaces, Adapters, and Flange |
 |---------|----------------|-----------------------------------------|
+| Hand 2.3 | [STEP Assemblies](hand2/hand2_3/body/step/) | [STEP Models and PDF Drawings](hand2/hand2_3/attachment/) |
 | Hand 2.2 | [STEP Assemblies](hand2/hand2_2/body/step/) | [STEP Models and PDF Drawings](hand2/hand2_2/attachment/) |
 | Hand 2.1 | [STEP Assemblies](hand2/hand2_1/body/step/) | [STEP Models and PDF Drawings](hand2/hand2_1/attachment/) |
 
-Each Hand 2 revision's `body/step/` contains the Beta full-hand assemblies. These STEP files aren't regenerated from the current Bare, Cover, or Glove simulation models.
+Hand 2.1 and Hand 2.2 `body/step/` directories contain the Beta full-hand assemblies. Hand 2.3 contains its supplied full-hand STEP assemblies. These STEP files aren't regenerated from the Bare, Cover, or Glove simulation models. Hand 2.3 STEP-to-URDF geometry consistency remains unverified.
 
 The `mount` files in each revision's `attachment/` describe the palm mounting interface, while `adapter` and `adapter-flange` files describe the arm-side components. Use the PDF drawings for hole positions, threads, and tolerances.
 
 Get CAD and drawings from the repository checkout. The Hand 2 ROS2 and pip packages do not install them.
 
-## Wuji Hand
+## WUJI Hand
 
 [Body Models](hand/body/) · [Thumb Soft-Pad Variant](hand/body-with-soft/) · [Attachments](hand/attachment/)
 
-The first-generation Wuji Hand includes URDF, MJCF, USD, a ROS2 display launch file, and RViz presets.
+The first-generation WUJI Hand includes URDF, MJCF, USD, a ROS2 display launch file, and RViz presets.
 
 ```bash
 python -m mujoco.viewer --mjcf=hand/body/mjcf/right.xml
@@ -313,14 +373,14 @@ The default display launch file doesn't load these attachments. Add model attach
 
 </details>
 
-## Wuji Glove
+## WUJI Glove
 
 | Revision | URDF Models | Transmitter Cover | Mounting Attachments |
 |----------|-------------|-------------------|----------------------|
 | Glove 1.0 | [Models](glove/glove1_0/body/urdf/) | [STEP and Drawing](glove/glove1_0/body/step/) | [Attachments](glove/glove1_0/attachment/) |
 | Glove 1.3 | [Models](glove/glove1_3/body/urdf/) | [STEP and Drawing](glove/glove1_3/body/step/) | [Attachments](glove/glove1_3/attachment/) |
 
-Wuji Glove is a hand motion-tracking model with 21 revolute joints per hand, a wrist transmitter base, and a receiver coil on each fingertip. Attachments include the glove mounting interface and adapters for a PICO tracker or PICO 4 Ultra controller.
+WUJI Glove is a hand motion-tracking model with 21 revolute joints per hand, a wrist transmitter base, and a receiver coil on each fingertip. Attachments include the glove mounting interface and adapters for a PICO tracker or PICO 4 Ultra controller.
 
 `glove1_3` uses the Glove 1.3 transmitter mesh at `body/mesh/base_link_TX.STL` and includes the top-cover STEP file `body/step/EMFTXC_topcover_1_3.step` and drawing `body/step/EMFTXC_topcover_1_3.pdf`. The URDF skeletons, installation transforms, receiver mesh, and attachments have identical contents across the two directories. The top-cover files have not been verified against the TX mesh geometry or the URDF frame.
 
@@ -334,7 +394,7 @@ urdf-viz glove/glove1_3/body/urdf/right.urdf
 <details>
 <summary>Hand 2 Frames, Mass, and Meshes</summary>
 
-Both revisions have 20 actuated revolute joints, a mount root (`l_mount` or `r_mount`), a wrist IMU frame, and five fingertip query frames. The Hand 2.2 model adds five fixed links corresponding to the reserved fingertip sensor mounting locations. Their mass allocations are provisional pending measurement.
+Hand 2.1, Hand 2.2, and Hand 2.3 have 20 actuated revolute joints, a mount root (`l_mount` or `r_mount`), a wrist IMU frame, and five fingertip query frames. Hand 2.2 and Hand 2.3 add five fixed links corresponding to the reserved fingertip sensor mounting locations. The model assigns the weighed fingertip pad mass to each fixed link and the rest of the fingertip assembly to the distal link.
 
 The frame and joint names below apply to Bare, Cover, and Glove. The prefixes `l_` and `r_` indicate the left and right hands.
 
@@ -347,14 +407,16 @@ The frame and joint names below apply to Bare, Cover, and Glove. The prefixes `l
 
 `{finger}` is `thumb`, `index_finger`, `middle_finger`, `ring_finger`, or `pinky`. The IMU and fingertip query frames are links in URDF and sites in MJCF.
 
-| Revision | Variant | URDF Links per Hand | Configured Mass per Hand |
+| Revision | Variant | URDF Links per Hand | Approx. Configured Mass per Hand |
 |----------|---------|---------------------|--------------------------|
-| Hand 2.2 | Bare | 33 | 687.8 g |
-| Hand 2.2 | Cover / Glove | 54 | 783.6 g |
-| Hand 2.1 | Bare | 28 | 687.8 g |
-| Hand 2.1 | Cover / Glove | 49 | 783.6 g |
+| Hand 2.3 | Bare | 33 | 687.4 g |
+| Hand 2.3 | Cover / Glove | 54 | 783.2 g |
+| Hand 2.2 | Bare | 33 | 692.3 g |
+| Hand 2.2 | Cover / Glove | 54 | 788.1 g |
+| Hand 2.1 | Bare | 28 | 692.3 g |
+| Hand 2.1 | Cover / Glove | 49 | 788.1 g |
 
-These values describe the models in this checkout. They are not measurements of an assembled hand with a glove. The 21 rigid covers total 95.8 g per hand, using supplied weighing data, half-mass allocations, and shared values for matching parts. Cover inertia assumes uniform density within each mesh.
+Configured masses are rounded to 0.1 g. The Glove row uses the Cover model’s mass and excludes the physical glove. The 21 rigid covers total 95.8 g per hand, using supplied weighing data, half-mass allocations, and shared values for matching parts. Cover inertia assumes uniform density within each mesh.
 
 Hardware and cover meshes stay in `meshes/{left,right}/`. The Glove URDF and MJCF models use visual partitions under `visual_nails/`, while collisions keep the complete meshes. USD uses material subsets for the silver nail surfaces. The Cover cylinders affect visuals only.
 
@@ -368,12 +430,13 @@ The fingertip query frames and wrist IMU frame have no mesh geometry. In USD, ea
 ```text
 .
 ├── hand2/
+│   ├── hand2_3/           # Hand 2.3 models and CAD
 │   ├── hand2_2/
 │   │   ├── body/          # URDF, MJCF, USD, meshes, and full-hand STEP
 │   │   └── attachment/    # Palm interfaces, adapters, and flange
 │   └── hand2_1/           # Same layout as Hand 2.2
 ├── hand/
-│   ├── body/             # Wuji Hand models, ROS2 launch, and RViz
+│   ├── body/             # WUJI Hand models, ROS2 launch, and RViz
 │   ├── body-with-soft/    # Thumb soft-pad variant
 │   └── attachment/       # Adapters and mounting bases
 ├── glove/
@@ -392,7 +455,7 @@ The fingertip query frames and wrist IMU frame have no mesh geometry. In USD, ea
 |---------|-------------------|------------------------|
 | Hand 2.2 | [Models and Loading](https://docs.wuji.tech/docs/en/wuji-hand/latest/model-integration) | [Mounting and CAD](https://docs.wuji.tech/docs/en/wuji-hand/latest/hardware-integration#palm-interface-step-and-drawings) |
 | Hand 2.1 | [Models and Loading](https://docs.wuji.tech/docs/en/wuji-hand/beta1/hardware-integration#get-and-load) | [CAD Files](hand2/hand2_1/attachment/) |
-| Wuji Glove | [Models and Loading](https://docs.wuji.tech/docs/en/wuji-glove/latest/model-integration) | [Mounting and CAD](https://docs.wuji.tech/docs/en/wuji-glove/latest/hardware-integration) |
+| WUJI Glove | [Models and Loading](https://docs.wuji.tech/docs/en/wuji-glove/latest/model-integration) | [Mounting and CAD](https://docs.wuji.tech/docs/en/wuji-glove/latest/hardware-integration) |
 
 ## Contact
 

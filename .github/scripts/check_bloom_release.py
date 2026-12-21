@@ -187,7 +187,7 @@ def _check_track(
         and release_repo_url not in EXPECTED_RELEASE_REPOSITORY_URLS
     ):
         raise ValueError(
-            "tracks.yaml release_repo_url must point to the Wuji release repository"
+            "tracks.yaml release_repo_url must point to the WUJI release repository"
         )
     tracks = _mapping(tracks_document.get("tracks"), "tracks")
     track = tracks.get(rosdistro)
