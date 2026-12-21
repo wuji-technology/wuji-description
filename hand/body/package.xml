@@ -3,7 +3,7 @@
 <package format="3">
   <name>wuji_description</name>
   <version>2026.04.27</version>
-  <description>Robot model description package for Wuji Hand with URDF, MJCF, and USD assets for simulation and ROS2 visualization.</description>
+  <description>Robot model description package for WUJI Hand with URDF, MJCF, and USD assets for simulation and ROS2 visualization.</description>
 
   <maintainer email="support@wuji.tech">Wuji Technology</maintainer>
 

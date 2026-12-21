@@ -1,0 +1,245 @@
+<mujoco model="wujihand2_3-left">
+  <compiler angle="radian" meshdir="../meshes/left/" />
+  <option impratio="10" integrator="implicitfast" cone="elliptic" />
+  <default>
+    <joint armature="3.869454225024e-05" damping="0.0" />
+  </default>
+  <asset>
+    <mesh name="l_mount" content_type="model/stl" file="l_mount.STL" />
+    <mesh name="l_wrist" content_type="model/stl" file="l_wrist.STL" />
+    <mesh name="l_thumb_proximal" content_type="model/stl" file="l_thumb_proximal.STL" />
+    <mesh name="l_thumb_proximal_abd" content_type="model/stl" file="l_thumb_proximal_abd.STL" />
+    <mesh name="l_thumb_middle" content_type="model/stl" file="l_thumb_middle.STL" />
+    <mesh name="l_thumb_distal" content_type="model/stl" file="l_thumb_distal.STL" />
+    <mesh name="l_thumb_tip_sensor_frame" content_type="model/stl" file="l_thumb_tip_sensor_frame.STL" />
+    <mesh name="l_index_finger_proximal" content_type="model/stl" file="l_index_finger_proximal.STL" />
+    <mesh name="l_index_finger_proximal_abd" content_type="model/stl" file="l_index_finger_proximal_abd.STL" />
+    <mesh name="l_index_finger_middle" content_type="model/stl" file="l_index_finger_middle.STL" />
+    <mesh name="l_index_finger_distal" content_type="model/stl" file="l_index_finger_distal.STL" />
+    <mesh name="l_index_finger_tip_sensor_frame" content_type="model/stl" file="l_index_finger_tip_sensor_frame.STL" />
+    <mesh name="l_middle_finger_proximal" content_type="model/stl" file="l_middle_finger_proximal.STL" />
+    <mesh name="l_middle_finger_proximal_abd" content_type="model/stl" file="l_middle_finger_proximal_abd.STL" />
+    <mesh name="l_middle_finger_middle" content_type="model/stl" file="l_middle_finger_middle.STL" />
+    <mesh name="l_middle_finger_distal" content_type="model/stl" file="l_middle_finger_distal.STL" />
+    <mesh name="l_middle_finger_tip_sensor_frame" content_type="model/stl" file="l_middle_finger_tip_sensor_frame.STL" />
+    <mesh name="l_ring_finger_proximal" content_type="model/stl" file="l_ring_finger_proximal.STL" />
+    <mesh name="l_ring_finger_proximal_abd" content_type="model/stl" file="l_ring_finger_proximal_abd.STL" />
+    <mesh name="l_ring_finger_middle" content_type="model/stl" file="l_ring_finger_middle.STL" />
+    <mesh name="l_ring_finger_distal" content_type="model/stl" file="l_ring_finger_distal.STL" />
+    <mesh name="l_ring_finger_tip_sensor_frame" content_type="model/stl" file="l_ring_finger_tip_sensor_frame.STL" />
+    <mesh name="l_pinky_proximal" content_type="model/stl" file="l_pinky_proximal.STL" />
+    <mesh name="l_pinky_proximal_abd" content_type="model/stl" file="l_pinky_proximal_abd.STL" />
+    <mesh name="l_pinky_middle" content_type="model/stl" file="l_pinky_middle.STL" />
+    <mesh name="l_pinky_distal" content_type="model/stl" file="l_pinky_distal.STL" />
+    <mesh name="l_pinky_tip_sensor_frame" content_type="model/stl" file="l_pinky_tip_sensor_frame.STL" />
+    <material name="matte_black" rgba="0 0 0 1" specular="0.2" shininess="0.1" reflectance="0" />
+    <material name="metal_silver" rgba="0.64 0.66 0.69 1" specular="1" shininess="0.8" reflectance="0.2" />
+    <material name="sensor_pad" rgba="0 0 0 1" specular="0.3" shininess="0.3" reflectance="0" />
+  </asset>
+  <worldbody>
+    <body name="l_mount">
+      <inertial pos="-0.00201875073523 0.000884217975443 -0.012796901923" mass="0.0621" quat="-0.55967271 0.09513071 0.82322946 0.00314146" diaginertia="2.22876123e-05 2.00174345e-05 1.60230737e-05" />
+      <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0 0 0 1" mesh="l_mount" material="matte_black" />
+      <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_mount" group="2" />
+      <body name="l_wrist" pos="0.00300091572638 1.66771684749e-05 -0.0285013256311" quat="1 -1.28360592e-18 4.96282501e-18 2.23623056e-05">
+        <inertial pos="-0.0023206821768 0.00324398980989 -0.0364597126362" mass="0.2393" quat="-0.68525070 -0.15222163 0.08675810 0.70691802" diaginertia="1.54936825e-04 9.66863737e-05 8.01988184e-05" />
+        <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0 0 0 1" mesh="l_wrist" material="matte_black" />
+        <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_wrist" group="2" />
+        <body name="l_thumb_proximal" pos="0.0177344073 -0.00842974034 -0.0158963744" quat="0.617657831 0.0654177933 -0.730149699 -0.284781904">
+          <inertial pos="-0.000476937 0.00100015 -0.00724515" quat="0.964098 -0.0811507 -0.213251 -0.135846" mass="0.0111" diaginertia="8.3613e-07 7.80912e-07 6.32054e-07" />
+          <joint name="l_thumb_cmc_flex" pos="0 0 0" axis="-1 0 0" range="-1.187 1.291" actuatorfrcrange="-0.6 0.6" armature="0.0002411760962304" />
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.64 0.66 0.69 1" mesh="l_thumb_proximal" material="metal_silver" />
+          <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_thumb_proximal" group="2" />
+          <body name="l_thumb_proximal_abd" pos="0.000247878 0.000536583 -0.0147535" quat="0.934711 -0.0919298 0.342518 0.023367">
+            <inertial pos="-0.000162754 0.000313449 -0.0130867" quat="0.863599 0.00544303 0.0177241 0.503838" mass="0.0331" diaginertia="4.1002e-06 3.97223e-06 1.26118e-06" />
+            <joint name="l_thumb_cmc_abd" pos="0 0 0" axis="0 1 0" range="-1.484 0.698" actuatorfrcrange="-0.6 0.6" armature="0.00020343379693248" />
+            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.64 0.66 0.69 1" mesh="l_thumb_proximal_abd" material="metal_silver" />
+            <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_thumb_proximal_abd" group="2" />
+            <body name="l_thumb_middle" pos="-4.20091e-05 2.67626e-05 -0.0324956" quat="0.959136 0.012206 0.0418768 -0.279563">
+              <inertial pos="3.98776e-05 2.64884e-08 -0.0174999" quat="0.999797 -4.76176e-05 0.0201547 -0.000624095" mass="0.0401" diaginertia="6.73928e-06 6.70153e-06 1.35168e-06" />
+              <joint name="l_thumb_mcp" pos="0 0 0" axis="-1 0 0" range="-1.047 1.57" actuatorfrcrange="-0.3 0.3" armature="0.0001267788983616" />
+              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.64 0.66 0.69 1" mesh="l_thumb_middle" material="metal_silver" />
+              <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_thumb_middle" group="2" />
+              <body name="l_thumb_distal" pos="4.95664e-05 0 -0.035" quat="1 0 0 0">
+                <inertial pos="0.000853927853767 0.00383184640397 -0.00852483521662" mass="0.0071" quat="-0.17466826 0.69640238 0.69225473 0.07278813" diaginertia="7.53795980e-07 6.46446645e-07 2.44824422e-07" />
+                <joint name="l_thumb_ip" pos="0 0 0" axis="-1 0 0" range="-1.047 1.57" actuatorfrcrange="-0.3 0.3" armature="7.601082623424e-05" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.64 0.66 0.69 1" mesh="l_thumb_distal" material="metal_silver" />
+                <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_thumb_distal" group="2" />
+                <body name="l_thumb_tip_sensor_frame" pos="0 0 0">
+                  <inertial pos="-3.97986410119e-07 0.000369471320754 -0.0175455640373" mass="0.0042" quat="-0.15496966 0.68987016 0.68989894 0.15525145" diaginertia="2.32314997e-07 1.86346981e-07 1.45116909e-07" />
+                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0 0 0 1" mesh="l_thumb_tip_sensor_frame" material="sensor_pad" />
+                  <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_thumb_tip_sensor_frame" group="2" />
+                </body>
+                <site name="l_thumb_tip" pos="-1.13686837721616E-16 0.00143779681292652 -0.029267026477203" group="3" size="0.002" rgba="1 0 0 1" />
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="l_index_finger_proximal" pos="0.0249179212 0.00306011839 -0.0692034744" quat="0.995007639 0.0174242832 -0.0855001658 -0.0484346372">
+          <inertial pos="0.000868214 0.00162521 -0.00715543" quat="0.977728 0.0863185 0.159236 0.106024" mass="0.0103" diaginertia="8.35756e-07 7.91452e-07 6.46547e-07" />
+          <joint name="l_index_finger_mcp_flex" pos="0 0 0" axis="-1 0 0" range="-1.047 1.57" actuatorfrcrange="-2 2" armature="0.0002411760962304" />
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.64 0.66 0.69 1" mesh="l_index_finger_proximal" material="metal_silver" />
+          <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_index_finger_proximal" group="2" />
+          <body name="l_index_finger_proximal_abd" pos="-5.51498e-11 0.0012 -0.0145" quat="1 0 5.38703e-10 -2.20125e-09">
+            <inertial pos="-1.58466e-07 2.46766e-07 -0.0187974" quat="0.808238 1.4634e-05 -5.49342e-06 0.588856" mass="0.034" diaginertia="7.04028e-06 7.03995e-06 9.18418e-07" />
+            <joint name="l_index_finger_mcp_abd" pos="0 0 0" axis="0 1 0" range="-0.698 0.698" actuatorfrcrange="-0.2 0.2" />
+            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.64 0.66 0.69 1" mesh="l_index_finger_proximal_abd" material="metal_silver" />
+            <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_index_finger_proximal_abd" group="2" />
+            <body name="l_index_finger_middle" pos="3.99213e-11 -2.63128e-12 -0.0376" quat="1 0 5.38704e-10 1.87235e-09">
+              <inertial pos="-5.75272e-07 0.000248541 -0.0190302" quat="0.706765 -0.0108274 0.0108064 0.707283" mass="0.0211" diaginertia="2.46965e-06 2.39705e-06 6.50107e-07" />
+              <joint name="l_index_finger_pip" pos="0 0 0" axis="-1 0 0" range="-1.047 2.094" actuatorfrcrange="-0.3 0.3" />
+              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.64 0.66 0.69 1" mesh="l_index_finger_middle" material="metal_silver" />
+              <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_index_finger_middle" group="2" />
+              <body name="l_index_finger_distal" pos="3.17836e-11 0 -0.0295">
+                <inertial pos="-5.46031655683e-06 0.00222924415317 -0.00902481684435" mass="0.0063" quat="-0.08106340 0.70490739 -0.70011155 -0.07986303" diaginertia="4.86181155e-07 3.98463157e-07 2.00908038e-07" />
+                <joint name="l_index_finger_dip" pos="0 0 0" axis="-1 0 0" range="-1.047 1.57" actuatorfrcrange="-0.3 0.3" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.64 0.66 0.69 1" mesh="l_index_finger_distal" material="metal_silver" />
+                <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_index_finger_distal" group="2" />
+                <body name="l_index_finger_tip_sensor_frame" pos="0 0 0">
+                  <inertial pos="2.51214672278e-07 -0.00128538333472 -0.0170724073522" mass="0.0024" quat="-0.17454348 0.68523447 0.68524354 0.17444077" diaginertia="1.04704190e-07 7.61151210e-08 6.31289260e-08" />
+                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0 0 0 1" mesh="l_index_finger_tip_sensor_frame" material="sensor_pad" />
+                  <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_index_finger_tip_sensor_frame" group="2" />
+                </body>
+                <site name="l_index_finger_tip" pos="2.50012749276607E-07 2.77504946893714E-07 -0.0258531826239633" group="3" size="0.002" rgba="1 0 0 1" />
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="l_middle_finger_proximal" pos="0.00334819386 0.00803993309 -0.0738426744" quat="0.999794838 0.017196858 -0.0106889827 0.000544336183">
+          <inertial pos="0.000868214 0.00162521 -0.00715543" quat="0.977728 0.0863185 0.159236 0.106024" mass="0.0103" diaginertia="8.35756e-07 7.91452e-07 6.46547e-07" />
+          <joint name="l_middle_finger_mcp_flex" pos="0 0 0" axis="-1 0 0" range="-1.047 1.57" actuatorfrcrange="-2 2" armature="0.0002411760962304" />
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.64 0.66 0.69 1" mesh="l_middle_finger_proximal" material="metal_silver" />
+          <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_middle_finger_proximal" group="2" />
+          <body name="l_middle_finger_proximal_abd" pos="-5.51499e-11 0.0012 -0.0145" quat="1 0 5.38703e-10 -2.20125e-09">
+            <inertial pos="-1.58466e-07 2.46766e-07 -0.0187974" quat="0.808238 1.4634e-05 -5.49342e-06 0.588856" mass="0.034" diaginertia="7.04028e-06 7.03995e-06 9.18418e-07" />
+            <joint name="l_middle_finger_mcp_abd" pos="0 0 0" axis="0 1 0" range="-0.698 0.698" actuatorfrcrange="-0.2 0.2" />
+            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.64 0.66 0.69 1" mesh="l_middle_finger_proximal_abd" material="metal_silver" />
+            <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_middle_finger_proximal_abd" group="2" />
+            <body name="l_middle_finger_middle" pos="3.99213e-11 -2.63111e-12 -0.0376" quat="1 0 -5.38704e-10 2.20125e-09">
+              <inertial pos="-5.75272e-07 0.000248541 -0.0190302" quat="0.706765 -0.0108274 0.0108064 0.707283" mass="0.0211" diaginertia="2.46965e-06 2.39705e-06 6.50107e-07" />
+              <joint name="l_middle_finger_pip" pos="0 0 0" axis="-1 0 0" range="-1.047 2.094" actuatorfrcrange="-0.3 0.3" />
+              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.64 0.66 0.69 1" mesh="l_middle_finger_middle" material="metal_silver" />
+              <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_middle_finger_middle" group="2" />
+              <body name="l_middle_finger_distal" pos="-3.17835e-11 0 -0.0295" quat="1 0 1.07741e-09 -3.28899e-10">
+                <inertial pos="-5.46031655683e-06 0.00222924415317 -0.00902481684435" mass="0.0063" quat="-0.08106340 0.70490739 -0.70011155 -0.07986303" diaginertia="4.86181155e-07 3.98463157e-07 2.00908038e-07" />
+                <joint name="l_middle_finger_dip" pos="0 0 0" axis="-1 0 0" range="-1.047 1.57" actuatorfrcrange="-0.3 0.3" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.64 0.66 0.69 1" mesh="l_middle_finger_distal" material="metal_silver" />
+                <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_middle_finger_distal" group="2" />
+                <body name="l_middle_finger_tip_sensor_frame" pos="0 0 0">
+                  <inertial pos="2.51214672278e-07 -0.00128538333472 -0.0170724073522" mass="0.0024" quat="-0.17454348 0.68523447 0.68524354 0.17444077" diaginertia="1.04704190e-07 7.61151210e-08 6.31289260e-08" />
+                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0 0 0 1" mesh="l_middle_finger_tip_sensor_frame" material="sensor_pad" />
+                  <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_middle_finger_tip_sensor_frame" group="2" />
+                </body>
+                <site name="l_middle_finger_tip" pos="2.50012749347661E-07 2.77504946950558E-07 -0.0258531826239632" group="3" size="0.002" rgba="1 0 0 1" />
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="l_ring_finger_proximal" pos="-0.0176128776 0.00532560057 -0.0660043744" quat="0.997915682 0.00559006541 0.0548154712 0.033590282">
+          <inertial pos="0.000868214 0.00162521 -0.00715543" quat="0.977728 0.0863185 0.159236 0.106024" mass="0.0103" diaginertia="8.35756e-07 7.91452e-07 6.46547e-07" />
+          <joint name="l_ring_finger_mcp_flex" pos="0 0 0" axis="-1 0 0" range="-1.047 1.57" actuatorfrcrange="-2 2" armature="0.0002411760962304" />
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.64 0.66 0.69 1" mesh="l_ring_finger_proximal" material="metal_silver" />
+          <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_ring_finger_proximal" group="2" />
+          <body name="l_ring_finger_proximal_abd" pos="-5.51498e-11 0.0012 -0.0145" quat="1 0 5.38703e-10 -2.20125e-09">
+            <inertial pos="-1.58466e-07 2.46766e-07 -0.0187974" quat="0.808238 1.4634e-05 -5.49342e-06 0.588856" mass="0.034" diaginertia="7.04028e-06 7.03995e-06 9.18418e-07" />
+            <joint name="l_ring_finger_mcp_abd" pos="0 0 0" axis="0 1 0" range="-0.698 0.698" actuatorfrcrange="-0.2 0.2" />
+            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.64 0.66 0.69 1" mesh="l_ring_finger_proximal_abd" material="metal_silver" />
+            <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_ring_finger_proximal_abd" group="2" />
+            <body name="l_ring_finger_middle" pos="3.99214e-11 -2.6314e-12 -0.0376" quat="1 0 5.38704e-10 1.87235e-09">
+              <inertial pos="-5.75272e-07 0.000248541 -0.0190302" quat="0.706765 -0.0108274 0.0108064 0.707283" mass="0.0211" diaginertia="2.46965e-06 2.39705e-06 6.50107e-07" />
+              <joint name="l_ring_finger_pip" pos="0 0 0" axis="-1 0 0" range="-1.047 2.094" actuatorfrcrange="-0.3 0.3" />
+              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.64 0.66 0.69 1" mesh="l_ring_finger_middle" material="metal_silver" />
+              <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_ring_finger_middle" group="2" />
+              <body name="l_ring_finger_distal" pos="2.50017e-07 0 -0.0295">
+                <inertial pos="-5.70986221934e-06 0.00222924408171 -0.00902481654243" mass="0.0063" quat="-0.08106337 0.70490739 -0.70011155 -0.07986307" diaginertia="4.86181167e-07 3.98463168e-07 2.00908042e-07" />
+                <joint name="l_ring_finger_dip" pos="0 0 0" axis="-1 0 0" range="-1.047 1.57" actuatorfrcrange="-0.3 0.3" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.64 0.66 0.69 1" mesh="l_ring_finger_distal" material="metal_silver" />
+                <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_ring_finger_distal" group="2" />
+                <body name="l_ring_finger_tip_sensor_frame" pos="0 0 0">
+                  <inertial pos="1.32058535391e-09 -0.00128538333483 -0.0170724073162" mass="0.0024" quat="-0.17454348 0.68523447 0.68524354 0.17444077" diaginertia="1.04704191e-07 7.61151212e-08 6.31289268e-08" />
+                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0 0 0 1" mesh="l_ring_finger_tip_sensor_frame" material="sensor_pad" />
+                  <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_ring_finger_tip_sensor_frame" group="2" />
+                </body>
+                <site name="l_ring_finger_tip" pos="2.78543339504722E-11 2.77504946836871E-07 -0.0258531826239634" group="3" size="0.002" rgba="1 0 0 1" />
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="l_pinky_proximal" pos="-0.0355378951 0.000461381251 -0.0564793744" quat="0.991882153 0.00553486966 0.108728842 0.0657053982">
+          <inertial pos="0.000882354 0.00163478 -0.00715195" quat="0.977339 0.0871758 0.158118 0.110487" mass="0.0103" diaginertia="8.36863e-07 7.91577e-07 6.4621e-07" />
+          <joint name="l_pinky_mcp_flex" pos="0 0 0" axis="-1 0 0" range="-1.047 1.57" actuatorfrcrange="-2 2" armature="0.00010017403219008" />
+          <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.64 0.66 0.69 1" mesh="l_pinky_proximal" material="metal_silver" />
+          <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_pinky_proximal" group="2" />
+          <body name="l_pinky_proximal_abd" pos="-3.35696e-11 0.0012 -0.0145" quat="1 0 5.38703e-10 -1.69299e-09">
+            <inertial pos="-3.7154e-07 7.17257e-07 -0.0167851" quat="0.679896 1.9054e-05 -1.49205e-05 0.733308" mass="0.0301" diaginertia="5.33012e-06 5.32918e-06 8.10306e-07" />
+            <joint name="l_pinky_mcp_abd" pos="0 0 0" axis="0 1 0" range="-0.698 0.698" actuatorfrcrange="-0.2 0.2" armature="2.6409723678144e-05" />
+            <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.64 0.66 0.69 1" mesh="l_pinky_proximal_abd" material="metal_silver" />
+            <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_pinky_proximal_abd" group="2" />
+            <body name="l_pinky_middle" pos="1.83425e-11 4.81371e-11 -0.0336" quat="1 0 9.42888e-10 4.5371e-09">
+              <inertial pos="-5.64545e-07 0.000265607 -0.0178805" quat="0.706647 -0.011325 0.0113092 0.707386" mass="0.019" diaginertia="2.0841e-06 2.01013e-06 5.9183e-07" />
+              <joint name="l_pinky_pip" pos="0 0 0" axis="-1 0 0" range="-1.047 2.094" actuatorfrcrange="-0.3 0.3" armature="2.6409723678144e-05" />
+              <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.64 0.66 0.69 1" mesh="l_pinky_middle" material="metal_silver" />
+              <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_pinky_middle" group="2" />
+              <body name="l_pinky_distal" pos="5.18588e-11 -9.6274e-11 -0.0275">
+                <inertial pos="-5.70983857703e-06 0.00240963655943 -0.00897786234516" mass="0.0063" quat="-0.08813337 0.70405839 -0.69927483 -0.08688500" diaginertia="4.86181171e-07 3.98463173e-07 2.00908042e-07" />
+                <joint name="l_pinky_dip" pos="0 0 0" axis="-1 0 0" range="-1.047 1.57" actuatorfrcrange="-0.3 0.3" armature="2.6409723678144e-05" />
+                <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.64 0.66 0.69 1" mesh="l_pinky_distal" material="metal_silver" />
+                <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_pinky_distal" group="2" />
+                <body name="l_pinky_tip_sensor_frame" pos="0 0 0">
+                  <inertial pos="1.29993493609e-09 -0.000942768280474 -0.0170943704434" mass="0.0024" quat="-0.18141135 0.68344834 0.68345844 0.18130871" diaginertia="1.04704192e-07 7.61151229e-08 6.31289286e-08" />
+                  <geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0 0 0 1" mesh="l_pinky_tip_sensor_frame" material="sensor_pad" />
+                  <geom type="mesh" rgba="0.8 0.6 1 0.3" mesh="l_pinky_tip_sensor_frame" group="2" />
+                </body>
+                <site name="l_pinky_tip" pos="5.186474538732E-11 0.000518863268827829 -0.0258475740987727" group="3" size="0.002" rgba="1 0 0 1" />
+              </body>
+            </body>
+          </body>
+        </body>
+        <site name="l_wrist_imu_frame" pos="-0.0160677452526925 0.00057602863955907 -0.0327480317782982" quat="0.691512476635 -0.693744563008 -0.10259856723 0.17321232623" group="4" size="0.002" rgba="0 1 0 1" />
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <position name="l_THJ0" joint="l_thumb_cmc_flex" kp="0.40844710645048043" kv="0.020882010257063675" ctrlrange="-1.187 1.291" forcerange="-0.6 0.6" />
+    <position name="l_THJ1" joint="l_thumb_cmc_abd" kp="0.6858601063643346" kv="0.030610939996373314" ctrlrange="-1.484 0.698" forcerange="-0.6 0.6" />
+    <position name="l_THJ2" joint="l_thumb_mcp" kp="0.2391112196099482" kv="0.010181475050560962" ctrlrange="-1.047 1.57" forcerange="-0.3 0.3" />
+    <position name="l_THJ3" joint="l_thumb_ip" kp="0.20736128319711747" kv="0.00909698844675045" ctrlrange="-1.047 1.57" forcerange="-0.3 0.3" />
+    <position name="l_FFJ0" joint="l_index_finger_mcp_flex" kp="0.37352218155860073" kv="0.01882274330029718" ctrlrange="-1.047 1.57" forcerange="-2 2" />
+    <position name="l_FFJ1" joint="l_index_finger_mcp_abd" kp="0.45592448909027794" kv="0.019798167597016643" ctrlrange="-0.698 0.698" forcerange="-0.2 0.2" />
+    <position name="l_FFJ2" joint="l_index_finger_pip" kp="0.24368366649522863" kv="0.010477031953162727" ctrlrange="-1.047 2.094" forcerange="-0.3 0.3" />
+    <position name="l_FFJ3" joint="l_index_finger_dip" kp="0.18026971340925335" kv="0.008240212147903584" ctrlrange="-1.047 1.57" forcerange="-0.3 0.3" />
+    <position name="l_MFJ0" joint="l_middle_finger_mcp_flex" kp="0.3687093483646485" kv="0.01848622487024593" ctrlrange="-1.047 1.57" forcerange="-2 2" />
+    <position name="l_MFJ1" joint="l_middle_finger_mcp_abd" kp="0.4164253443634641" kv="0.018032947229953678" ctrlrange="-0.698 0.698" forcerange="-0.2 0.2" />
+    <position name="l_MFJ2" joint="l_middle_finger_pip" kp="0.22218607502059182" kv="0.009592200014076666" ctrlrange="-1.047 2.094" forcerange="-0.3 0.3" />
+    <position name="l_MFJ3" joint="l_middle_finger_dip" kp="0.19427606072023446" kv="0.009152994605972402" ctrlrange="-1.047 1.57" forcerange="-0.3 0.3" />
+    <position name="l_RFJ0" joint="l_ring_finger_mcp_flex" kp="0.35718151495111794" kv="0.018376606800780005" ctrlrange="-1.047 1.57" forcerange="-2 2" />
+    <position name="l_RFJ1" joint="l_ring_finger_mcp_abd" kp="0.42977315313086895" kv="0.01867700966212433" ctrlrange="-0.698 0.698" forcerange="-0.2 0.2" />
+    <position name="l_RFJ2" joint="l_ring_finger_pip" kp="0.24930151196247122" kv="0.01059512121009555" ctrlrange="-1.047 2.094" forcerange="-0.3 0.3" />
+    <position name="l_RFJ3" joint="l_ring_finger_dip" kp="0.2285032688178066" kv="0.009917602877441107" ctrlrange="-1.047 1.57" forcerange="-0.3 0.3" />
+    <position name="l_LFJ0" joint="l_pinky_mcp_flex" kp="0.3655325975433942" kv="0.018616960278988272" ctrlrange="-1.047 1.57" forcerange="-2 2" />
+    <position name="l_LFJ1" joint="l_pinky_mcp_abd" kp="0.41393113081120425" kv="0.018732177029667153" ctrlrange="-0.698 0.698" forcerange="-0.2 0.2" />
+    <position name="l_LFJ2" joint="l_pinky_pip" kp="0.22729367621965954" kv="0.00951005441616486" ctrlrange="-1.047 2.094" forcerange="-0.3 0.3" />
+    <position name="l_LFJ3" joint="l_pinky_dip" kp="0.1964723550341816" kv="0.009017295241756363" ctrlrange="-1.047 1.57" forcerange="-0.3 0.3" />
+  </actuator>
+  <sensor>
+    <accelerometer name="l_wrist_imu_acc" site="l_wrist_imu_frame" />
+    <gyro name="l_wrist_imu_gyro" site="l_wrist_imu_frame" />
+  </sensor>
+  <contact>
+    <exclude body1="l_thumb_proximal" body2="l_wrist" />
+    <exclude body1="l_thumb_proximal_abd" body2="l_wrist" />
+    <exclude body1="l_index_finger_proximal" body2="l_wrist" />
+    <exclude body1="l_index_finger_proximal_abd" body2="l_wrist" />
+    <exclude body1="l_middle_finger_proximal" body2="l_wrist" />
+    <exclude body1="l_middle_finger_proximal_abd" body2="l_wrist" />
+    <exclude body1="l_ring_finger_proximal" body2="l_wrist" />
+    <exclude body1="l_ring_finger_proximal_abd" body2="l_wrist" />
+    <exclude body1="l_pinky_proximal" body2="l_wrist" />
+    <exclude body1="l_pinky_proximal_abd" body2="l_wrist" />
+    <exclude body1="l_index_finger_distal" body2="l_index_finger_tip_sensor_frame" />
+    <exclude body1="l_middle_finger_distal" body2="l_middle_finger_tip_sensor_frame" />
+    <exclude body1="l_pinky_distal" body2="l_pinky_tip_sensor_frame" />
+    <exclude body1="l_ring_finger_distal" body2="l_ring_finger_tip_sensor_frame" />
+    <exclude body1="l_thumb_distal" body2="l_thumb_tip_sensor_frame" />
+  </contact>
+</mujoco>
